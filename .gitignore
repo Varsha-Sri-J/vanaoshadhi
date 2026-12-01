@@ -1,7 +1,13 @@
-# Byte-compiled / optimized / DLL files
+# Byte-compiled / optimized / Python cache files
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Virtual Environments
 venv/
@@ -14,17 +20,22 @@ ENV/
 .env.*
 !.env.example
 
-# macOS metadata
+# OS-generated files
 .DS_Store
 .AppleDouble
 .LSOverride
 ._*
+Thumbs.db
+desktop.ini
 
-# Logs & temporary files
+# Logs, temporary scripts & test artifacts
 *.log
 *.tmp
 *.swp
 *.bak
+*.orig
+scratch/
+tmp_*.py
 
 # IDE & Editor files
 .vscode/

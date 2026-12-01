@@ -1,0 +1,800 @@
+[
+  {
+    "plant_id": 7,
+    "plant_name": "Amla",
+    "title": "File:Phyllanthus officinalis.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 11,
+    "plant_name": "Lemongrass",
+    "title": "File:YosriNov04Pokok Serai.JPG",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 12,
+    "plant_name": "Shankhapushpi",
+    "title": "File:American medicinal plants; - an illustrated and descriptive guide to the American plants used as homopathic remedies - their history, preparation, chemistry, and physiological effects. (IA americanmedicina01mill).pdf",
+    "reason": "Rejected non-photo keyword: '.pdf'"
+  },
+  {
+    "plant_id": 12,
+    "plant_name": "Shankhapushpi",
+    "title": "File:California wild flower seeds - (List No. 6) - Lester Rowntree & Co. (IA CAT31336862).pdf",
+    "reason": "Rejected non-photo keyword: '.pdf'"
+  },
+  {
+    "plant_id": 12,
+    "plant_name": "Shankhapushpi",
+    "title": "File:California wild flower seeds - Lester Rowntree & Company. (IA CAT31345942).pdf",
+    "reason": "Rejected non-photo keyword: '.pdf'"
+  },
+  {
+    "plant_id": 12,
+    "plant_name": "Shankhapushpi",
+    "title": "File:Calystegia flower leaves.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 12,
+    "plant_name": "Shankhapushpi",
+    "title": "File:Catalogue des graines recolte?es en ... (IA mobot31753003393912).pdf",
+    "reason": "Rejected non-photo keyword: '.pdf'"
+  },
+  {
+    "plant_id": 12,
+    "plant_name": "Shankhapushpi",
+    "title": "File:Edward Gillett's fourth annual catalogue of North American perennial plants, orchids, shrubs, climbers, alpine, aquatic, and bog plants, rare ferns, etc., for 1881 (IA edwardgillettsfo1881edwa).pdf",
+    "reason": "Rejected non-photo keyword: '.pdf'"
+  },
+  {
+    "plant_id": 12,
+    "plant_name": "Shankhapushpi",
+    "title": "File:Evolvulus pilosus.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 12,
+    "plant_name": "Shankhapushpi",
+    "title": "File:Florule des environs de Westerloo (Partie m\u00e9ridionale de la Campine anversoise.) (IA jstor-20790540).pdf",
+    "reason": "Rejected non-photo keyword: '.pdf'"
+  },
+  {
+    "plant_id": 12,
+    "plant_name": "Shankhapushpi",
+    "title": "File:The Botanical register consisting of coloured figures of (1815) (14586709797).jpg",
+    "reason": "Unsupported or restrictive license: 'No restrictions'"
+  },
+  {
+    "plant_id": 13,
+    "plant_name": "Curry Leaves",
+    "title": "File:Curry Tree flower.JPG",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 13,
+    "plant_name": "Curry Leaves",
+    "title": "File:Murraya koenigii botanic illustration.jpg",
+    "reason": "Rejected non-photo keyword: 'illustration'"
+  },
+  {
+    "plant_id": 13,
+    "plant_name": "Curry Leaves",
+    "title": "File:\u0d15\u0d31\u0d3f\u0d35\u0d47\u0d2a\u0d4d\u0d2a\u0d4d-\u0d15\u0d3e\u0d2f.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 15,
+    "plant_name": "Garlic",
+    "title": "File:Allium sativum Woodwill 1793.jpg",
+    "reason": "Resolution too low (263x435)"
+  },
+  {
+    "plant_id": 15,
+    "plant_name": "Garlic",
+    "title": "File:Garlic bulbs and cloves.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 15,
+    "plant_name": "Garlic",
+    "title": "File:Knoblauch Bl\u00fcte focus stack-20250713-RM-111019.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 21,
+    "plant_name": "Clove",
+    "title": "File:Cengkih.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 21,
+    "plant_name": "Clove",
+    "title": "File:Stamp of Indonesia - 2016 - Colnect 764562 - Syzygium aromaticum.jpeg",
+    "reason": "Rejected non-photo keyword: 'stamp'"
+  },
+  {
+    "plant_id": 24,
+    "plant_name": "Cumin",
+    "title": "File:Cumin Seeds.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 24,
+    "plant_name": "Cumin",
+    "title": "File:Cumin plant, Rajasthan (1).png",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 24,
+    "plant_name": "Cumin",
+    "title": "File:Cuminum cyminum - K\u00f6hler\u2013s Medizinal-Pflanzen-198.jpg",
+    "reason": "Resolution too low (449x593)"
+  },
+  {
+    "plant_id": 24,
+    "plant_name": "Cumin",
+    "title": "File:Dioscorides, Codex Julianae Aniciae; Cumin (cultivated) Wellcome M0006406.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 24,
+    "plant_name": "Cumin",
+    "title": "File:Dried cumin seeds.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 24,
+    "plant_name": "Cumin",
+    "title": "File:En-us-cumin.ogg",
+    "reason": "Rejected non-photo keyword: '.ogg'"
+  },
+  {
+    "plant_id": 24,
+    "plant_name": "Cumin",
+    "title": "File:Historical CUMIN.jpg",
+    "reason": "Resolution too low (394x600)"
+  },
+  {
+    "plant_id": 24,
+    "plant_name": "Cumin",
+    "title": "File:Kuminon h\u00eameron 179v Dioscoride Vienne.png",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 26,
+    "plant_name": "Licorice",
+    "title": "File:Illustration Glycyrrhiza glabra0.jpg",
+    "reason": "Rejected non-photo keyword: 'illustration'"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Cayena (Hibiscus rosa-sinensis), Conservatorio bot\u00e1nico, Fort Wayne, Indiana, Estados Unidos, 2012-11-12, DD 03.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Cayena (Hibiscus rosa-sinensis), Icod de los Vinos, Tenerife, Espa\u00f1a, 2012-12-13, DD 01.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Chinese hibiscus (Hibiscus \u00d7 rosa-sinensis) flower, Estufa Fria, Lisbon, Portugal julesvernex2.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Close wing nectaring of Papilio polytes Linnaeus, 1758 \u2013 Common Mormon (Male) on Hibiscus rosa-sinensis WLB DSC 0167.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Hibiscus August 2012-2.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Hibiscus petal.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Hibiscus rosa-sinensis 'Brilliant' stigmas and stamens in private Austrian garden on 2014-09-20.png",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Hibiscus rosa-sinensis (Pink).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Hibiscus rosa-sinensis 21.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Hibiscus rosa-sinensis 22.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Hibiscus rosa-sinensis 9068.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 30,
+    "plant_name": "Hibiscus",
+    "title": "File:Hibiscus rosa-sinensis blossom.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 31,
+    "plant_name": "Ashoka",
+    "title": "File:Asokaflower.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 32,
+    "plant_name": "Bael",
+    "title": "File:\u0d15\u0d42\u0d35\u0d33\u0d02\u0d2a\u0d42\u0d35\u0d4d.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 40,
+    "plant_name": "Jatamansi",
+    "title": "File:Figure 2. A sketch of seed fruit and whole plant of Nardostachys jatamansi with infloresence leaves and rhizome with root Line drawing from Ph D Thesis N C SHAH 1987.jpg",
+    "reason": "Rejected non-photo keyword: 'drawing'"
+  },
+  {
+    "plant_id": 40,
+    "plant_name": "Jatamansi",
+    "title": "File:Nardostachys grandiflora.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 40,
+    "plant_name": "Jatamansi",
+    "title": "File:Nardostachys jatamansi rhizome with a scale to asses its size Photo N C SHAH.jpg",
+    "reason": "Resolution too low (463x323)"
+  },
+  {
+    "plant_id": 41,
+    "plant_name": "Vetiver",
+    "title": "File:Ramacham1.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 41,
+    "plant_name": "Vetiver",
+    "title": "File:Vetiveria zizanioides0.jpg",
+    "reason": "Resolution too low (446x336)"
+  },
+  {
+    "plant_id": 41,
+    "plant_name": "Vetiver",
+    "title": "File:Vetiveria zizanoides dsc07810.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 42,
+    "plant_name": "Karanja",
+    "title": "File:Milletia pinnata leaves at Shilparamam jaatara.JPG",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 44,
+    "plant_name": "Indian Bay Leaf",
+    "title": "File:Indian bay leaf - tejpatta - indisches Lorbeerblatt.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 45,
+    "plant_name": "Eucalyptus",
+    "title": "File:Eucalyptus globulus - K\u00f6hler\u2013s Medizinal-Pflanzen-147.jpg",
+    "reason": "Resolution too low (440x596)"
+  },
+  {
+    "plant_id": 46,
+    "plant_name": "Rosemary",
+    "title": "File:Jard\u00edn Bot\u00e1nico Olarizu 25.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 46,
+    "plant_name": "Rosemary",
+    "title": "File:P1090247(4x3)-Rosmarinus officinalis (41960388224).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 46,
+    "plant_name": "Rosemary",
+    "title": "File:Rosmarinus officinalis133095382.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 46,
+    "plant_name": "Rosemary",
+    "title": "File:Rosmarinus officinalis (1).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 46,
+    "plant_name": "Rosemary",
+    "title": "File:Rosmarinus officinalis - K\u00f6hler\u2013s Medizinal-Pflanzen-258.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 46,
+    "plant_name": "Rosemary",
+    "title": "File:Rosmarinus officinalis MHNT.BOT.2008.1.19.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 46,
+    "plant_name": "Rosemary",
+    "title": "File:Rosmarinus officinalis in Vieussan.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 46,
+    "plant_name": "Rosemary",
+    "title": "File:Vitoria - Olarizu - Cantera - Romero 01.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 49,
+    "plant_name": "Chamomile",
+    "title": "File:Chamomile@original size.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 49,
+    "plant_name": "Chamomile",
+    "title": "File:Matricaria recutita - K\u00f6hler\u2013s Medizinal-Pflanzen-091.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 49,
+    "plant_name": "Chamomile",
+    "title": "File:Matricaria recutita 0.1 R.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 51,
+    "plant_name": "Papaya",
+    "title": "File:Papaya - longitudinal section.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 51,
+    "plant_name": "Papaya",
+    "title": "File:Papaya - longitudinal section close-up view.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 51,
+    "plant_name": "Papaya",
+    "title": "File:Papaya raindrop.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 53,
+    "plant_name": "Pomegranate",
+    "title": "File:Illustration Punica granatum2.jpg",
+    "reason": "Rejected non-photo keyword: 'illustration'"
+  },
+  {
+    "plant_id": 53,
+    "plant_name": "Pomegranate",
+    "title": "File:Pomegranate (opened).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 53,
+    "plant_name": "Pomegranate",
+    "title": "File:Pomegranate arils.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 53,
+    "plant_name": "Pomegranate",
+    "title": "File:Pomegranate fruit - whole and piece with arils.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 54,
+    "plant_name": "Coconut",
+    "title": "File:2013-01-24 18-09-34-Coconut-10f.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 54,
+    "plant_name": "Coconut",
+    "title": "File:Anse Source d'Argent 2-La Digue.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 54,
+    "plant_name": "Coconut",
+    "title": "File:Coconut Tree.JPG",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 54,
+    "plant_name": "Coconut",
+    "title": "File:Coconut tree 06264.JPG",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 54,
+    "plant_name": "Coconut",
+    "title": "File:Coconut tree 06271.JPG",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 54,
+    "plant_name": "Coconut",
+    "title": "File:Coconut trees along salty inland water.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 54,
+    "plant_name": "Coconut",
+    "title": "File:Coconuts - single and cracked open.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 54,
+    "plant_name": "Coconut",
+    "title": "File:Koh Samui Lipa Noi2.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 55,
+    "plant_name": "Banana",
+    "title": "File:2018 06 TropicalIslands IMG 2170.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 56,
+    "plant_name": "Ajwain",
+    "title": "File:Ajwain.JPG",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 56,
+    "plant_name": "Ajwain",
+    "title": "File:Ayamodakam-003.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 56,
+    "plant_name": "Ajwain",
+    "title": "File:Ayamodakam-ajwan-002.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 56,
+    "plant_name": "Ajwain",
+    "title": "File:Carom.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 56,
+    "plant_name": "Ajwain",
+    "title": "File:Carom Flowers.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 56,
+    "plant_name": "Ajwain",
+    "title": "File:Omum water bottle,Tamilnadu 152.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 56,
+    "plant_name": "Ajwain",
+    "title": "File:Trachyspermum ammi (L.) Sprague illustrations.jpg",
+    "reason": "Rejected non-photo keyword: 'illustration'"
+  },
+  {
+    "plant_id": 56,
+    "plant_name": "Ajwain",
+    "title": "File:\u0ba4\u0bbe\u0bb5\u0bb0\u0baa\u0bcd \u0baa\u0bc6\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bcd 32.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 57,
+    "plant_name": "Nutmeg",
+    "title": "File:Myristica fragrans - K\u00f6hler\u2013s Medizinal-Pflanzen-097.jpg",
+    "reason": "Resolution too low (445x592)"
+  },
+  {
+    "plant_id": 57,
+    "plant_name": "Nutmeg",
+    "title": "File:Nutmeg ready.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 58,
+    "plant_name": "Long Pepper",
+    "title": "File:Piper longum print.jpg",
+    "reason": "Resolution too low (318x362)"
+  },
+  {
+    "plant_id": 59,
+    "plant_name": "Betel Leaf",
+    "title": "File:Betel leaves for selling in the market 01.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 60,
+    "plant_name": "Black Mustard",
+    "title": "File:Moutarde noire dans le marais du Conseiller.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 61,
+    "plant_name": "Sesame",
+    "title": "File:Sandakan Sabah Sim-Sim-CityMosque-03.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 63,
+    "plant_name": "Castor",
+    "title": "File:Ixodus ricinus 5x.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 63,
+    "plant_name": "Castor",
+    "title": "File:Ricin commun.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 63,
+    "plant_name": "Castor",
+    "title": "File:Ricinus April 2010-1.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 64,
+    "plant_name": "Senna",
+    "title": "File:Senna alexandrina - K\u00f6hler\u2013s Medizinal-Pflanzen-264.jpg",
+    "reason": "Resolution too low (439x605)"
+  },
+  {
+    "plant_id": 65,
+    "plant_name": "Kutki",
+    "title": "File:Catalogue of the Bombay drugs (electronic resource) - including a list of the medicinal plants of Bombay used in the fresh state (IA b20415540).pdf",
+    "reason": "Rejected non-photo keyword: '.pdf'"
+  },
+  {
+    "plant_id": 65,
+    "plant_name": "Kutki",
+    "title": "File:Illustrations of the botany and other branches of the natural history of the Himalayan Mountains (Pl. 71) (6982092038).jpg",
+    "reason": "Rejected non-photo keyword: 'illustration'"
+  },
+  {
+    "plant_id": 65,
+    "plant_name": "Kutki",
+    "title": "File:The Annals of Horticulture and Year-Book of Information on Practical Gardening (IA annalsofhorticul1850unse).pdf",
+    "reason": "Rejected non-photo keyword: '.pdf'"
+  },
+  {
+    "plant_id": 66,
+    "plant_name": "Vidanga",
+    "title": "File:Vidanga Seeds.JPG",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 67,
+    "plant_name": "Lodhra",
+    "title": "File:Pathani Lodh.JPG",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 68,
+    "plant_name": "Bakuchi",
+    "title": "File:Bawchi Seeds.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 68,
+    "plant_name": "Bakuchi",
+    "title": "File:Curtis's botanical magazine (No. 665) (8317267653).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 69,
+    "plant_name": "Guggulu",
+    "title": "File:Commiphora-wightii-resin.jpg",
+    "reason": "Resolution too low (251x241)"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia angustifolia - Narrow-Leaved Swertia at Tadiandamol, Tadiyantamol during GRV2019 (1).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia angustifolia - Narrow-Leaved Swertia at Tadiandamol, Tadiyantamol during GRV2019 (2).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia angustifolia - Narrow-Leaved Swertia at Tadiandamol, Tadiyantamol during GRV2019 (3).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia angustifolia - Narrow-Leaved Swertia at Tadiandamol, Tadiyantamol during GRV2019 (4).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia bimaculata (Montage s6).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia chirayita (Roxb.) H.Karst. 912645583.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia chirayita - Chirayita., \u0d15\u0d3f\u0d30\u0d3f\u0d2f\u0d3e\u0d24\u0d4d\u0d24\u0d4d,\u0d28\u0d3f\u0d32\u0d35\u0d47\u0d2a\u0d4d\u0d2a\u0d4d. (38946007972).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia japonica and Swertia pseudochinensis.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia perennis 230705.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 71,
+    "plant_name": "Chirata",
+    "title": "File:Swertia pseudochinensis (fruits).jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 72,
+    "plant_name": "Tamarind",
+    "title": "File:A Tamarind tree seedling.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 72,
+    "plant_name": "Tamarind",
+    "title": "File:Tamarind fruit.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 73,
+    "plant_name": "Shallaki",
+    "title": "File:Boswellia Resin Close Up.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 73,
+    "plant_name": "Shallaki",
+    "title": "File:Boswellia Resin in a grey bowl - 50191148388.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 73,
+    "plant_name": "Shallaki",
+    "title": "File:Boswellia glabra Govindoo.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Arya-Nyctanthes arbor-tristis-srigading-kaligawewetan 2019 0.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Arya-Nyctanthes arbor-tristis-srigading-kaligawewetan 2019 1.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Arya-Nyctanthes arbor-tristis-srigading-kaligawewetan 2019 2.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Arya-Nyctanthes arbor-tristis-srigading-kaligawewetan 2019 3.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Arya-Nyctanthes arbor-tristis-srigading-kaligawewetan 2019 4.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Nyctanthes arbor-tristis 10zz.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Nyctanthes arbor-tristis 2.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Nyctanthes arbor-tristis 7zz.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Nyctanthes arbor-tristis Laos 2.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Nyctanthes arbor-tristis Laos 3.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Nyctanthes arbor-tristis flower bud, Burdwan, West Bengal, India 22 09 2012.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 77,
+    "plant_name": "Parijat",
+    "title": "File:Nyctanthes arbor-tristis fruit, Burdwan, West Bengal, India 25 10 2012.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 80,
+    "plant_name": "Peepal",
+    "title": "File:Four dogs running at golden hour in the countryside of Don Det Laos.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  },
+  {
+    "plant_id": 80,
+    "plant_name": "Peepal",
+    "title": "File:Leaf 1 web.jpg",
+    "reason": "Species mismatch: Neither target binomials found in title or description"
+  }
+]

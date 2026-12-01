@@ -47,31 +47,31 @@
   <header class="hero">
     <div class="hero-content">
       <div class="hero-badge">
-        <span data-en="🌱 Ayurvedic Wisdom & Botanical Heritage" data-kn="🌱 ಆಯುರ್ವೇದ ಜ್ಞಾನ ಮತ್ತು ಸಸ್ಯ ಸಂಪತ್ತು">🌱 Ayurvedic Wisdom & Botanical Heritage</span>
+        <span data-en="🌿 Traditional Indian Knowledge Systems & Botanical Science" data-kn="🌿 ಭಾರತೀಯ ಸಾಂಪ್ರದಾಯಿಕ ಜ್ಞಾನ ಮತ್ತು ಸಸ್ಯ ವಿಜ್ಞಾನ">🌿 Traditional Indian Knowledge Systems & Botanical Science</span>
       </div>
       <h1 class="hero-title">
-        <span data-en="Medicinal Plants" data-kn="ಔಷಧೀಯ ಸಸ್ಯಗಳು">Medicinal Plants</span><br/>
-        <span class="hero-highlight" data-en="Encyclopedia" data-kn="ವಿಶ್ವಕೋಶ">Encyclopedia</span>
+        <span data-en="VanaOshadhi" data-kn="ವನೌಷಧಿ">VanaOshadhi</span><br/>
+        <span class="hero-highlight" data-en="Medicinal Plants Encyclopedia" data-kn="ಔಷಧೀಯ ಸಸ್ಯಗಳ ವಿಶ್ವಕೋಶ">Medicinal Plants Encyclopedia</span>
       </h1>
-      <p class="hero-subtitle" data-en="Explore nature's living pharmacy — a comprehensive catalog of 80 verified healing plants, Ayurvedic herbs, traditional trees, and kitchen spices." data-kn="ಪ್ರಕೃತಿಯ ಜೀವಂತ ಔಷಧಾಲಯವನ್ನು ಅನ್ವೇಷಿಸಿ — 80 ದೃಢೀಕೃತ ಗುಣಕಾರಿ ಸಸ್ಯಗಳು, ಆಯುರ್ವೇದ ಗಿಡಮೂಲಿಕೆಗಳು, ಪವಿತ್ರ ಮರಗಳು ಮತ್ತು ಸಾಂಬಾರ ಪದಾರ್ಥಗಳ ಸಮಗ್ರ ಸಂಗ್ರಹ.">
-        Explore nature's living pharmacy — a comprehensive catalog of 80 verified healing plants, Ayurvedic herbs, traditional trees, and kitchen spices.
+      <p class="hero-subtitle" data-en="Bridging ancient Ayurvedic Dravyaguna wisdom with modern scientific botany. Explore 80 fully cataloged healing species with Kew POWO taxonomic validation, peer-reviewed claims, clickable citations, and authentic field photography." data-kn="ಪ್ರಾಚೀನ ಆಯುರ್ವೇದ ದ್ರವ್ಯಗುಣ ವಿಜ್ಞಾನ ಮತ್ತು ಆಧುನಿಕ ಸಸ್ಯಶಾಸ್ತ್ರದ ಸಂಗಮ. ಕ್ಯೂ ಪೋವೊ ವರ್ಗೀಕರಣ, ದೃಢೀಕೃತ ವೈಜ್ಞಾನಿಕ ಪುರಾವೆಗಳು ಮತ್ತು ನೈಜ ಛಾಯಾಚಿತ್ರಗಳೊಂದಿಗೆ 80 ಔಷಧೀಯ ಸಸ್ಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.">
+        Bridging ancient Ayurvedic Dravyaguna wisdom with modern scientific botany. Explore 80 fully cataloged healing species with Kew POWO taxonomic validation, peer-reviewed claims, clickable citations, and authentic field photography.
       </p>
 
       <!-- DYNAMIC COLLECTION STATISTICS -->
       <div class="hero-stats">
         <div class="stat">
           <span class="stat-number">{{ stats.total_plants }}</span>
-          <span class="stat-label" data-en="Total Plants" data-kn="ಒಟ್ಟು ಸಸ್ಯಗಳು">Total Plants</span>
+          <span class="stat-label" data-en="Species" data-kn="ಸಸ್ಯಗಳು">Species</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat">
           <span class="stat-number">{{ stats.total_families }}</span>
-          <span class="stat-label" data-en="Plant Families" data-kn="ಸಸ್ಯ ಕುಟುಂಬಗಳು">Plant Families</span>
+          <span class="stat-label" data-en="Families" data-kn="ಕುಟುಂಬಗಳು">Families</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat">
           <span class="stat-number">{{ stats.herbs }}</span>
-          <span class="stat-label" data-en="Herbs" data-kn="ಗಿಡಮೂಲಿಕೆಗಳು">Herbs</span>
+          <span class="stat-label" data-en="Herbs" data-kn="ಗಿಡಮೂಲಿಕೆ">Herbs</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat">
@@ -80,16 +80,21 @@
         </div>
         <div class="stat-divider"></div>
         <div class="stat">
-          <span class="stat-number">{{ stats.ayurvedic }}</span>
-          <span class="stat-label" data-en="Ayurvedic" data-kn="ಆಯುರ್ವೇದ ಸಸ್ಯಗಳು">Ayurvedic</span>
+          <span class="stat-number">{{ stats.total_claims }}</span>
+          <span class="stat-label" data-en="Verified Claims" data-kn="ದೃಢೀಕೃತ ಹೇಳಿಕೆಗಳು">Verified Claims</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">{{ stats.total_sources }}</span>
+          <span class="stat-label" data-en="Sources Cited" data-kn="ಆಕರ ಗ್ರಂಥಗಳು">Sources Cited</span>
         </div>
       </div>
     </div>
     <div class="hero-art">
       <div class="floating-leaf leaf-1">🌿</div>
-      <div class="floating-leaf leaf-2">🌳</div>
+      <div class="floating-leaf leaf-2">🍃</div>
       <div class="floating-leaf leaf-3">🌱</div>
-      <div class="floating-leaf leaf-4">☘️</div>
+      <div class="floating-leaf leaf-4">🌾</div>
     </div>
   </header>
 

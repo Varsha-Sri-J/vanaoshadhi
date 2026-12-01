@@ -416,6 +416,32 @@ function initGalleryKeyboard() {
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   5.5. BOTANICAL ATTRIBUTION DRAWER & REFERENCE HIGHLIGHTING
+   ═══════════════════════════════════════════════════════════════ */
+function toggleImageAttribution() {
+  const drawer = document.getElementById('imgAttribDrawer');
+  const chevron = document.getElementById('imgAttribChevron');
+  if (!drawer) return;
+  const isHidden = (drawer.style.display === 'none' || drawer.style.display === '');
+  drawer.style.display = isHidden ? 'block' : 'none';
+  if (chevron) {
+    chevron.className = isHidden ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+  }
+}
+
+function highlightReference(refId) {
+  const el = document.getElementById(refId);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('highlight-reference');
+  void el.offsetWidth; // Trigger reflow for CSS animation restart
+  el.classList.add('highlight-reference');
+  setTimeout(() => {
+    el.classList.remove('highlight-reference');
+  }, 3500);
+}
+
+/* ═══════════════════════════════════════════════════════════════
    6. FUN FACT — REVEAL ON HOVER / CLICK
    ═══════════════════════════════════════════════════════════════ */
 function revealFunFact() {
@@ -433,196 +459,6 @@ function initFunFactHover() {
       wrapper.classList.add('revealed');
     }
   });
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   6.5. PLANT KNOWLEDGE NETWORK VISUALIZATION (Interactive SVG Graph)
-   ═══════════════════════════════════════════════════════════════ */
-function initKnowledgeNetwork() {
-  const svg = document.getElementById('knowledgeGraphSvg');
-  if (!svg || typeof RELATED_DATA === 'undefined' || !RELATED_DATA.length) return;
-  if (typeof PLANT_DATA === 'undefined' || !PLANT_DATA.id) return;
-
-  svg.innerHTML = '';
-  const ns = 'http://www.w3.org/2000/svg';
-
-  // 1. Defs & Gradients
-  const defs = document.createElementNS(ns, 'defs');
-  defs.innerHTML = `
-    <linearGradient id="centerNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4caf50" />
-      <stop offset="100%" stop-color="#1b5e20" />
-    </linearGradient>
-    <linearGradient id="satelliteNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2d6a4f" />
-      <stop offset="100%" stop-color="#081c15" />
-    </linearGradient>
-    <filter id="glowEffect" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
-  `;
-  svg.appendChild(defs);
-
-  // Background orbital reference rings
-  const bgGroup = document.createElementNS(ns, 'g');
-  bgGroup.setAttribute('class', 'net-bg-elements');
-  bgGroup.innerHTML = `
-    <circle cx="400" cy="240" r="160" fill="none" stroke="rgba(82, 183, 136, 0.08)" stroke-width="1" stroke-dasharray="4,6" />
-    <circle cx="400" cy="240" r="240" fill="none" stroke="rgba(82, 183, 136, 0.05)" stroke-width="1" />
-  `;
-  svg.appendChild(bgGroup);
-
-  const centerPos = { x: 400, y: 240 };
-  const count = RELATED_DATA.length;
-
-  // Orbit layout presets
-  let positions = [];
-  if (count === 4) {
-    positions = [
-      { x: 170, y: 120 }, // Top-Left
-      { x: 630, y: 120 }, // Top-Right
-      { x: 630, y: 360 }, // Bottom-Right
-      { x: 170, y: 360 }  // Bottom-Left
-    ];
-  } else if (count === 3) {
-    positions = [
-      { x: 180, y: 140 },
-      { x: 620, y: 140 },
-      { x: 400, y: 390 }
-    ];
-  } else if (count === 2) {
-    positions = [
-      { x: 180, y: 240 },
-      { x: 620, y: 240 }
-    ];
-  } else {
-    positions = [{ x: 620, y: 240 }];
-  }
-
-  const linksGroup = document.createElementNS(ns, 'g');
-  linksGroup.setAttribute('class', 'net-links-group');
-  svg.appendChild(linksGroup);
-
-  const nodesGroup = document.createElementNS(ns, 'g');
-  nodesGroup.setAttribute('class', 'net-nodes-group');
-  svg.appendChild(nodesGroup);
-
-  const hoverCard = document.getElementById('networkHoverCard');
-
-  // Render Connections & Satellite Nodes
-  RELATED_DATA.forEach((rel, idx) => {
-    const pos = positions[idx] || { x: 200, y: 200 };
-
-    // ── Connecting Line
-    const linkLine = document.createElementNS(ns, 'line');
-    linkLine.setAttribute('x1', centerPos.x);
-    linkLine.setAttribute('y1', centerPos.y);
-    linkLine.setAttribute('x2', pos.x);
-    linkLine.setAttribute('y2', pos.y);
-    linkLine.setAttribute('stroke', 'rgba(82, 183, 136, 0.42)');
-    linkLine.setAttribute('stroke-width', '2.2');
-    linkLine.setAttribute('stroke-dasharray', '6,4');
-    linkLine.setAttribute('class', 'network-link-line');
-    linkLine.id = `linkLine_${idx}`;
-    linksGroup.appendChild(linkLine);
-
-    // ── Link Badge at midpoint
-    const midX = (centerPos.x + pos.x) / 2;
-    const midY = (centerPos.y + pos.y) / 2;
-    const linkBadge = document.createElementNS(ns, 'g');
-    linkBadge.setAttribute('class', 'link-badge-group');
-    linkBadge.setAttribute('transform', `translate(${midX}, ${midY})`);
-    linkBadge.innerHTML = `
-      <rect x="-35" y="-11" width="70" height="22" rx="11" fill="rgba(8, 28, 16, 0.9)" stroke="#52b788" stroke-width="1.2" />
-      <text x="0" y="4" text-anchor="middle" fill="#a7f3d0" font-size="10.5" font-weight="600" font-family="Poppins, sans-serif">${rel.score}%</text>
-    `;
-    linksGroup.appendChild(linkBadge);
-
-    // ── Satellite Node Group
-    const nodeG = document.createElementNS(ns, 'g');
-    nodeG.setAttribute('class', 'net-node-group');
-    nodeG.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
-    nodeG.setAttribute('tabindex', '0');
-    nodeG.setAttribute('role', 'button');
-    nodeG.setAttribute('aria-label', `Explore ${rel.name}`);
-
-    const shortSci = rel.scientific && rel.scientific.length > 22
-      ? rel.scientific.substring(0, 20) + '…'
-      : (rel.scientific || '');
-
-    nodeG.innerHTML = `
-      <circle r="44" fill="none" stroke="#52b788" stroke-width="2" opacity="0" class="node-hover-ring" />
-      <circle r="36" fill="url(#satelliteNodeGrad)" stroke="rgba(82, 183, 136, 0.75)" stroke-width="2.5" class="node-main-circle" filter="url(#glowEffect)" />
-      <text y="-8" text-anchor="middle" font-size="16">🌿</text>
-      <text y="10" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="600" font-family="Poppins, sans-serif">${rel.name}</text>
-      <text y="22" text-anchor="middle" fill="#95d5b2" font-size="8.5" font-style="italic" font-family="Poppins, sans-serif">${shortSci}</text>
-      <g transform="translate(0, 42)">
-        <rect x="-32" y="-9" width="64" height="18" rx="9" fill="#1b4332" stroke="#52b788" stroke-width="1" />
-        <text x="0" y="3.5" text-anchor="middle" fill="#d8f3dc" font-size="9.5" font-weight="600" font-family="Poppins, sans-serif">${rel.score}% Match</text>
-      </g>
-    `;
-
-    // Interactivity: Click to navigate
-    nodeG.addEventListener('click', () => {
-      window.location.href = `/plant/${rel.id}`;
-    });
-    nodeG.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        window.location.href = `/plant/${rel.id}`;
-      }
-    });
-
-    // Hover tooltip & highlight
-    nodeG.addEventListener('mouseenter', () => {
-      linkLine.setAttribute('stroke', '#52b788');
-      linkLine.setAttribute('stroke-width', '4');
-      linkLine.style.filter = 'drop-shadow(0 0 6px #52b788)';
-
-      if (hoverCard) {
-        document.getElementById('nhcTitle').textContent = `${rel.name} (${rel.kannadaName || ''})`;
-        document.getElementById('nhcSci').textContent = `${rel.scientific} • ${rel.family || ''}`;
-        document.getElementById('nhcScore').innerHTML = `<i class="fas fa-project-diagram"></i> Relationship Score: ${rel.score}% (Attribute Similarity)`;
-
-        let reasonsHtml = '<ul class="nhc-reasons-list">';
-        (rel.reasons || []).forEach(r => {
-          reasonsHtml += `<li><i class="fas fa-link"></i> ${r}</li>`;
-        });
-        reasonsHtml += '</ul>';
-        document.getElementById('nhcReasons').innerHTML = reasonsHtml;
-
-        hoverCard.style.display = 'block';
-      }
-    });
-
-    nodeG.addEventListener('mouseleave', () => {
-      linkLine.setAttribute('stroke', 'rgba(82, 183, 136, 0.42)');
-      linkLine.setAttribute('stroke-width', '2.2');
-      linkLine.style.filter = 'none';
-
-      if (hoverCard) {
-        hoverCard.style.display = 'none';
-      }
-    });
-
-    nodesGroup.appendChild(nodeG);
-  });
-
-  // ── Center Node (Selected Plant)
-  const centerG = document.createElementNS(ns, 'g');
-  centerG.setAttribute('class', 'net-center-group');
-  centerG.setAttribute('transform', `translate(${centerPos.x}, ${centerPos.y})`);
-
-  centerG.innerHTML = `
-    <circle r="56" fill="none" stroke="rgba(82, 183, 136, 0.25)" stroke-width="2" class="net-pulse-ring" />
-    <circle r="48" fill="none" stroke="rgba(82, 183, 136, 0.6)" stroke-width="2" />
-    <circle r="42" fill="url(#centerNodeGrad)" stroke="#52b788" stroke-width="3" filter="url(#glowEffect)" />
-    <text y="-10" text-anchor="middle" font-size="20">🌸</text>
-    <text y="10" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Poppins, sans-serif">${PLANT_DATA.name}</text>
-    <text y="24" text-anchor="middle" fill="#d8f3dc" font-size="9" font-weight="500" font-family="Poppins, sans-serif">(Current Plant)</text>
-  `;
-  nodesGroup.appendChild(centerG);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1036,7 +872,6 @@ document.addEventListener('DOMContentLoaded', () => {
   createParticles();
   initFunFactHover();
   initGalleryKeyboard();
-  initKnowledgeNetwork();
   updateFavoritesUI();
 
   // Restore saved language preference from sessionStorage

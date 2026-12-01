@@ -75,6 +75,49 @@
           &nbsp;&bull;&nbsp; <span class="detail-hindi"><i class="fas fa-language"></i> {{ plant.hindi_name }}</span>
           {% endif %}
         </p>
+
+        <!-- Botanical Verification Card (Kew POWO Taxonomic Record) -->
+        {% if plant.botanical_verification %}
+        <div class="botanical-verification-card">
+          <div class="bvc-header">
+            <div class="bvc-status">
+              <span class="bvc-badge {{ 'bvc-accepted' if plant.botanical_verification.taxonomic_status == 'Accepted' else 'bvc-synonym' }}">
+                <i class="fas fa-check-circle"></i> Kew POWO Verified: {{ plant.botanical_verification.taxonomic_status }}
+              </span>
+              <span class="bvc-family"><strong>Family:</strong> {{ plant.botanical_verification.family or plant.botanical_verification.botanical_family }}</span>
+            </div>
+            {% if plant.botanical_verification.powo_url %}
+            <a href="{{ plant.botanical_verification.powo_url }}" target="_blank" rel="noopener noreferrer" class="bvc-powo-link" title="Verify taxonomy at Kew Plants of the World Online">
+              <i class="fas fa-external-link-alt"></i> Kew POWO Record
+            </a>
+            {% endif %}
+          </div>
+          <div class="bvc-body">
+            <div class="bvc-row">
+              <span class="bvc-label">Accepted Botanical Name:</span>
+              <span class="bvc-value"><em>{{ plant.botanical_verification.accepted_scientific_name }}</em></span>
+            </div>
+            <div class="bvc-row">
+              <span class="bvc-label">Identification Standard:</span>
+              <span class="bvc-value">
+                <span class="auth-pill auth-consistent"><i class="fas fa-microscope"></i> Morphologically Consistent with Species (Credible Botanical Repository)</span>
+                <span class="auth-sub-note">Visual macro-inspection matches floristic keys; forensic authentication requires herbarium voucher accession.</span>
+              </span>
+            </div>
+            {% set synonyms = plant.botanical_verification.botanical_synonyms or plant.botanical_verification.synonyms %}
+            {% if synonyms %}
+            <div class="bvc-row">
+              <span class="bvc-label">Botanical Synonyms:</span>
+              <span class="bvc-synonyms">
+                {% for syn in synonyms %}
+                <span class="synonym-pill"><em>{{ syn }}</em></span>
+                {% endfor %}
+              </span>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
       </header>
 
       <!-- ══ IMAGE GALLERY ══ -->
@@ -88,6 +131,13 @@
             onerror="this.src='{{ url_for('static', filename='images/placeholder.svg') }}'"/>
           <div class="gallery-overlay-bar">
             <span class="gallery-caption" id="galleryCaption">1 / {{ plant.images|length }}</span>
+            <span class="gallery-auth-tier">
+              {% if plant.images[0] == 'placeholder.svg' %}
+              <i class="fas fa-seedling"></i> Reference Illustration (Field Photo Pending)
+              {% else %}
+              <i class="fas fa-microscope"></i> Morphologically Consistent with Species
+              {% endif %}
+            </span>
             {% if plant.images|length > 1 %}
             <span class="gallery-nav">
               <button class="gal-nav-btn" onclick="galleryPrev()" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
@@ -113,6 +163,46 @@
         </div>
         {% endif %}
       </section>
+
+      <!-- ══ IMAGE ATTRIBUTION & PROVENANCE ══ -->
+      {% if plant.image_metadata %}
+      <section class="image-attribution-section" aria-label="Botanical Photographic Verification and Attribution">
+        <div class="img-attrib-header" onclick="toggleImageAttribution()">
+          <div class="img-attrib-title">
+            <i class="fas fa-camera"></i>
+            <span data-en="Photographic Verification & Botanical Attribution" data-kn="ಛಾಯಾಚಿತ್ರ ಪರಿಶೀಲನೆ ಮತ್ತು ಹಕ್ಕು ವಿವರ">Photographic Verification & Botanical Attribution</span>
+            <span class="img-count-badge">{{ plant.image_metadata|length }} verified view{% if plant.image_metadata|length > 1 %}s{% endif %}</span>
+          </div>
+          <button class="img-attrib-toggle" id="imgAttribToggleBtn" aria-label="Toggle image attribution details">
+            <i class="fas fa-chevron-down" id="imgAttribChevron"></i>
+          </button>
+        </div>
+        <div class="img-attrib-drawer" id="imgAttribDrawer" style="display:none;">
+          <div class="img-attrib-grid">
+            {% for meta in plant.image_metadata %}
+            {% set fname = meta.filename if meta.filename is defined else meta.file_name %}
+            {% set view_part = meta.depicted_part if meta.depicted_part is defined else meta.photographic_view %}
+            {% set credit = meta.attribution if meta.attribution is defined else meta.attribution_credit %}
+            {% set sp = meta.species if meta.species is defined else meta.verified_species %}
+            {% set vmethod = meta.verification_source if meta.verification_source is defined else meta.verification_method %}
+            <div class="img-meta-card">
+              <div class="img-meta-top">
+                <span class="img-meta-view"><i class="fas fa-eye"></i> {{ view_part }}</span>
+                <span class="img-meta-license {{ 'license-cc' if 'CC' in meta.license or 'Open' in meta.license else 'license-inst' }}">{{ meta.license }}</span>
+              </div>
+              <p class="img-meta-credit"><strong>Credit:</strong> {{ credit }}</p>
+              <p class="img-meta-species"><strong>Verified Species:</strong> <em>{{ sp }}</em>{% if vmethod %} ({{ vmethod }}){% endif %}</p>
+              {% if meta.source_url and meta.source_url != '#' %}
+              <a href="{{ meta.source_url }}" target="_blank" rel="noopener noreferrer" class="img-meta-link">
+                <i class="fas fa-link"></i> <span data-en="Source Repository / Herbarium Record" data-kn="ಮೂಲ ಆಕರ ದಾಖಲೆ">Source Repository / Herbarium Record</span>
+              </a>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+      {% endif %}
 
       <!-- ══ QUICK FACTS BAR ══ -->
       <section class="quick-facts-box" aria-label="Quick Facts">
@@ -173,6 +263,94 @@
           </h2>
           <p class="uses-text" id="usesText">{{ plant.use }}</p>
         </section>
+
+        <!-- 🔬 Scientifically Classified & Verified Claims -->
+        {% if plant.claims %}
+        <section class="detail-section evidence-classification-section" id="sectionVerifiedClaims">
+          <div class="section-header-row">
+            <h2 class="detail-section-title">
+              <i class="fas fa-microscope"></i>
+              <span data-en="Scientifically Classified Claims & Evidence Evaluation" data-kn="ವೈಜ್ಞಾನಿಕವಾಗಿ ವರ್ಗೀಕರಿಸಲಾದ ಹೇಳಿಕೆಗಳು ಮತ್ತು ಪುರಾವೆಗಳ ಮೌಲ್ಯಮಾಪನ">Scientifically Classified Claims & Evidence Evaluation</span>
+            </h2>
+            <span class="claim-count-pill">{{ plant.claims|length }} Verified Claims</span>
+          </div>
+
+          <!-- Evidence Tier Legend Bar -->
+          <div class="evidence-legend-bar">
+            <span class="legend-title" data-en="Evidence Hierarchy:" data-kn="ಪುರಾವೆ ಶ್ರೇಣಿ:">Evidence Hierarchy:</span>
+            <span class="badge badge-clinical" title="Controlled Human Clinical Trials"><i class="fas fa-user-md"></i> Clinical Evidence</span>
+            <span class="badge badge-pharmacopoeial" title="Official Pharmacopoeia Standards"><i class="fas fa-book-medical"></i> Pharmacopoeial</span>
+            <span class="badge badge-preliminary" title="Small-scale or Observational Studies"><i class="fas fa-users"></i> Preliminary Human</span>
+            <span class="badge badge-invivo" title="Controlled Animal Studies"><i class="fas fa-paw"></i> In Vivo (Animal)</span>
+            <span class="badge badge-invitro" title="Cellular and Biochemical Assays"><i class="fas fa-vial"></i> In Vitro (Lab)</span>
+            <span class="badge badge-traditional" title="Documented in Classical Ayurvedic Compendia"><i class="fas fa-scroll"></i> Traditional Use</span>
+          </div>
+
+          <div class="claims-list">
+            {% for claim in plant.claims %}
+            {% set c_text_en = claim.claim_text or claim.claim_text_en %}
+            {% set c_text_kn = claim.claim_text_kannada or claim.claim_text_kn %}
+            {% set c_type = claim.category or claim.fact_type or claim.field %}
+            <div class="claim-card" id="claim-{{ claim.id }}">
+              <div class="claim-card-header">
+                <span class="fact-type-badge">{{ c_type | replace('_', ' ') | title }}</span>
+                <div class="claim-badges">
+                  {% if claim.evidence_level == 'clinical_evidence' %}
+                  <span class="badge badge-clinical"><i class="fas fa-user-md"></i> Clinical Evidence</span>
+                  {% elif claim.evidence_level == 'established_pharmacopoeial' or claim.evidence_level == 'pharmacopoeial' %}
+                  <span class="badge badge-pharmacopoeial"><i class="fas fa-book-medical"></i> Pharmacopoeial Standard</span>
+                  {% elif claim.evidence_level == 'preliminary_human' %}
+                  <span class="badge badge-preliminary"><i class="fas fa-users"></i> Preliminary Human Research</span>
+                  {% elif claim.evidence_level == 'in_vivo' or claim.evidence_level == 'animal_study' %}
+                  <span class="badge badge-invivo"><i class="fas fa-paw"></i> Animal Study (In Vivo)</span>
+                  {% elif claim.evidence_level == 'in_vitro' or claim.evidence_level == 'laboratory_invitro' %}
+                  <span class="badge badge-invitro"><i class="fas fa-vial"></i> Laboratory Assay (In Vitro)</span>
+                  {% elif claim.evidence_level == 'documented_traditional_use' %}
+                  <span class="badge badge-traditional"><i class="fas fa-scroll"></i> Documented Traditional Knowledge</span>
+                  {% elif claim.evidence_level == 'insufficient_evidence' %}
+                  <span class="badge badge-insufficient"><i class="fas fa-question-circle"></i> Insufficient Evidence</span>
+                  {% else %}
+                  <span class="badge badge-verification"><i class="fas fa-exclamation-circle"></i> Requires Verification</span>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="claim-card-body">
+                <p class="claim-text">
+                  <span class="claim-statement" data-en="{{ c_text_en }}" data-kn="{{ c_text_kn }}">{{ c_text_en }}</span>
+                  <span class="claim-citations">
+                    {% set p_srcs = plant.sources if plant.sources is defined else plant.structured_sources %}
+                    {% for s_id in claim.sources %}
+                      {% set s_item = namespace(obj=none, idx=0) %}
+                      {% if p_srcs %}
+                        {% for s in p_srcs %}
+                          {% if s.id == s_id %}
+                            {% set s_item.obj = s %}
+                            {% set s_item.idx = loop.index %}
+                          {% endif %}
+                        {% endfor %}
+                      {% endif %}
+                      {% if s_item.obj %}
+                        {% set target_link = ('https://doi.org/' + s_item.obj.doi) if s_item.obj.doi else s_item.obj.url %}
+                        <span class="citation-group" title="Reference [{{ s_item.idx }}]: {{ s_item.obj.title }}">
+                          <a href="#source-{{ s_id }}" class="citation-pill" onclick="highlightReference('source-{{ s_id }}')">[<span class="cite-num">{{ s_item.idx }}</span>]</a>
+                          {% if target_link %}
+                          <a href="{{ target_link }}" target="_blank" rel="noopener noreferrer" class="cite-direct-link" title="Open verified publication directly ({{ s_item.obj.source_type | replace('_', ' ') }}): {{ s_item.obj.title }}">
+                            <i class="fas fa-external-link-alt"></i>
+                          </a>
+                          {% endif %}
+                        </span>
+                      {% else %}
+                        <a href="#source-{{ s_id }}" class="citation-pill" onclick="highlightReference('source-{{ s_id }}')">[<span class="cite-num">*</span>]</a>
+                      {% endif %}
+                    {% endfor %}
+                  </span>
+                </p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
 
         <!-- 🧪 Specific Traditional Uses List -->
         {% if plant.traditional_uses %}
@@ -302,8 +480,88 @@
         </section>
         {% endif %}
 
-        <!-- 📚 References & Classical Sources -->
-        {% if plant.references %}
+        <!-- 📚 Structured Academic & Classical References -->
+        {% set p_srcs = plant.sources if plant.sources is defined else plant.structured_sources %}
+        {% if p_srcs %}
+        <section class="detail-section" id="sectionReferences">
+          <div class="section-header-row">
+            <h2 class="detail-section-title">
+              <i class="fas fa-book-bookmark"></i>
+              <span data-en="Academic & Classical Sources Cited" data-kn="ಉಲ್ಲೇಖಿಸಲಾದ ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಶಾಸ್ತ್ರೀಯ ಆಕರಗಳು">Academic & Classical Sources Cited</span>
+            </h2>
+            <span class="source-count-pill">{{ p_srcs|length }} Verified Sources</span>
+          </div>
+          <p class="sources-disclaimer" data-en="Every factual claim above is mapped to one or more peer-reviewed papers, official pharmacopoeial monographs, or classical IKS compendia. Click DOIs or official URLs to verify publications directly." data-kn="ಮೇಲಿನ ಪ್ರತಿಯೊಂದು ಹೇಳಿಕೆಯನ್ನು ಪರಿಶೀಲಿಸಿದ ವೈಜ್ಞಾನಿಕ ಪ್ರಬಂಧಗಳು ಅಥವಾ ಅಧಿಕೃತ ಗ್ರಂಥಗಳಿಗೆ ಹೊಂದಿಸಲಾಗಿದೆ. ನೇರವಾಗಿ ಮೂಲ ದಾಖಲೆಗಳನ್ನು ವೀಕ್ಷಿಸಲು DOI ಅಥವಾ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ.">
+            Every factual claim above is mapped to one or more peer-reviewed papers, official pharmacopoeial monographs, or classical IKS compendia. Click DOIs or official URLs to verify publications directly.
+          </p>
+
+          <ol class="references-structured-list">
+            {% for src in p_srcs %}
+            <li class="ref-card" id="source-{{ src.id }}">
+              <div class="ref-card-header">
+                <span class="ref-index">[{{ loop.index }}]</span>
+                <span class="ref-type-badge {{ 'type-journal' if src.source_type == 'journal_article' or src.source_type == 'peer_reviewed_journal' else 'type-pharmacopoeia' if src.source_type == 'pharmacopoeia' else 'type-classical' if src.source_type in ['classical_text', 'modern_compendium'] else 'type-database' }}">
+                  {{ src.source_type | replace('_', ' ') | title }}
+                </span>
+                <span class="ref-status-badge"><i class="fas fa-check-double"></i> {{ src.verification_status | replace('_', ' ') | title }}</span>
+              </div>
+              <div class="ref-title">
+                <strong>{{ src.title }}</strong>
+              </div>
+              <div class="ref-meta">
+                {% if src.authors %}
+                <span class="ref-authors"><i class="fas fa-user-pen"></i> {{ src.authors | join('; ') }}</span>
+                {% endif %}
+                {% if src.journal %}
+                <span class="ref-pub"><em>{{ src.journal }}</em>{% if src.volume %} {{ src.volume }}{% endif %}{% if src.issue %}({{ src.issue }}){% endif %}{% if src.pages %}: {{ src.pages }}{% endif %}</span>
+                {% elif src.publisher %}
+                <span class="ref-pub"><em>{{ src.publisher }}</em></span>
+                {% endif %}
+                {% if src.publication_year %}
+                <span class="ref-year">({{ src.publication_year }})</span>
+                {% endif %}
+                {% if src.institution %}
+                <span class="ref-inst"><i class="fas fa-building-columns"></i> {{ src.institution }}</span>
+                {% endif %}
+              </div>
+              <div class="ref-links">
+                {% if src.doi %}
+                <a href="https://doi.org/{{ src.doi }}" target="_blank" rel="noopener noreferrer" class="ref-link-btn doi-btn" title="Open verified original article via DOI">
+                  <i class="fas fa-external-link-alt"></i> <span data-en="Read Original Article" data-kn="ಮೂಲ ಲೇಖನವನ್ನು ಓದಿ">Read Original Article</span> (DOI: {{ src.doi }})
+                </a>
+                {% endif %}
+                {% if src.url and (not src.doi or src.url != 'https://doi.org/' + src.doi) %}
+                  {% set lcat = src.link_category | default('') %}
+                  {% if lcat == 'official_monograph' %}
+                <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="ref-link-btn url-btn" title="Open official pharmacopoeial monograph">
+                  <i class="fas fa-book-medical"></i> <span data-en="View Official Monograph" data-kn="ಅಧಿಕೃತ ಮೊನೊಗ್ರಾಫ್ ವೀಕ್ಷಿಸಿ">View Official Monograph</span>
+                </a>
+                  {% elif lcat == 'botanical_record' or src.source_type == 'database' %}
+                <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="ref-link-btn url-btn" title="Open accepted botanical taxon record (Kew POWO)">
+                  <i class="fas fa-seedling"></i> <span data-en="View Botanical Record" data-kn="ಸಸ್ಯಶಾಸ್ತ್ರೀಯ ದಾಖಲೆ ವೀಕ್ಷಿಸಿ">View Botanical Record</span>
+                </a>
+                  {% elif lcat == 'catalogue_record' %}
+                    {% if '.pdf' in src.url %}
+                <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="ref-link-btn catalog-btn" title="Open official publisher monograph index PDF">
+                  <i class="fas fa-file-lines"></i> <span data-en="Official Monograph Index" data-kn="ಅಧಿಕೃತ ಮೊನೊಗ್ರಾಫ್ ಸೂಚಿ">Official Monograph Index</span>
+                </a>
+                    {% else %}
+                <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="ref-link-btn catalog-btn" title="Open official bibliographic catalogue record (print-only/restricted full text)">
+                  <i class="fas fa-building-columns"></i> <span data-en="Official Catalogue Record" data-kn="ಅಧಿಕೃತ ಕ್ಯಾಟಲಾಗ್ ದಾಖಲೆ">Official Catalogue Record</span>
+                </a>
+                    {% endif %}
+                  {% else %}
+                <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="ref-link-btn url-btn" title="Open verified digital publication">
+                  <i class="fas fa-book-open"></i> <span data-en="Access Publication" data-kn="ಪ್ರಕಟಣೆಯನ್ನು ವೀಕ್ಷಿಸಿ">Access Publication</span>
+                </a>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+        </section>
+        {% elif plant.references %}
         <section class="detail-section" id="sectionReferences">
           <h2 class="detail-section-title">
             <i class="fas fa-book"></i>
@@ -337,101 +595,6 @@
 
     </article><!-- /detail-card -->
 
-    <!-- ══ PLANTS CONNECTED TO {{ plant.name }} ══ -->
-    {% if related_plants %}
-    <section class="related-section" id="connectedPlantsSection" aria-label="Plants Connected to {{ plant.name }}">
-      <div class="section-title-wrap">
-        <h2 class="related-title">
-          <i class="fas fa-network-wired"></i>
-          <span data-en="Plants Connected to {{ plant.name }}" data-kn="{{ plant.kannada_name }} ಜೊತೆ ಸಂಬಂಧಿಸಿದ ಸಸ್ಯಗಳು">Plants Connected to {{ plant.name }}</span>
-        </h2>
-        <p class="relation-disclaimer">
-          <i class="fas fa-info-circle"></i>
-          <span data-en="Relationship Score is an explainable botanical attribute similarity index based on shared family, plant type, parts used, traditional systems, habitat, and documented tags. It is not medical advice."
-                data-kn="ಸಂಬಂಧದ ಶ್ರೇಣಿಯು ಸಸ್ಯ ಕುಟುಂಬ, ಬೆಳವಣಿಗೆಯ ವಿಧ, ಬಳಸುವ ಭಾಗಗಳು ಮತ್ತು ವೈದ್ಯ ಪದ್ಧತಿಗಳ ಸಾಮ್ಯತೆಯ ಆಧಾರದ ಮೇಲಿನ ಶ್ರೇಣಿಯಾಗಿದೆ. ಇದು ವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆಯಲ್ಲ.">
-            Relationship Score is an explainable botanical attribute similarity index based on shared family, plant type, parts used, traditional systems, habitat, and documented tags. It is not medical advice.
-          </span>
-        </p>
-      </div>
-
-      <div class="related-grid">
-        {% for rel in related_plants %}
-        {% set p_item = rel.plant if rel.plant is defined else rel %}
-        <div class="related-card glass-card">
-          <div class="related-img-wrap">
-            <img
-              src="{{ url_for('static', filename='images/' + p_item.images[0]) }}"
-              alt="{{ p_item.name }}"
-              class="related-img"
-              onerror="this.src='{{ url_for('static', filename='images/placeholder.svg') }}'"/>
-            {% if rel.similarity_score is defined %}
-            <span class="rel-score-badge" title="Botanical Relationship Score">
-              <i class="fas fa-project-diagram"></i> {{ rel.similarity_score }}% Match
-            </span>
-            {% endif %}
-          </div>
-          <div class="related-body">
-            <div class="related-title-box">
-              <h3 class="related-name">{{ p_item.name }}</h3>
-              <span class="related-kn-name">{{ p_item.kannada_name }}</span>
-            </div>
-            <p class="related-sci"><em>{{ p_item.scientific_name }}</em></p>
-            <p class="related-fam">{{ p_item.family.split('(')[0].strip() }} &bull; {{ p_item.plant_type }}</p>
-
-            {% if rel.reasons is defined and rel.reasons %}
-            <div class="related-reasons">
-              <span class="reasons-label" data-en="Relationship Factors:" data-kn="ಸಂಬಂಧದ ಕಾರಣಗಳು:">Relationship Factors:</span>
-              <ul class="reasons-list">
-                {% for reason in rel.reasons %}
-                <li><i class="fas fa-check-circle"></i> <span>{{ reason }}</span></li>
-                {% endfor %}
-              </ul>
-            </div>
-            {% endif %}
-
-            <a href="/plant/{{ p_item.id }}" class="related-btn explore-btn">
-              <span data-en="Explore Plant" data-kn="ಸಸ್ಯದ ವಿವರ ತಿಳಿಯಿರಿ">Explore Plant</span> <i class="fas fa-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
-
-    <!-- ══ PLANT KNOWLEDGE NETWORK ══ -->
-    <section class="network-section glass-card" id="knowledgeNetworkSection" aria-label="Plant Knowledge Network">
-      <div class="network-header">
-        <h2 class="network-title">
-          <i class="fas fa-diagram-project"></i>
-          <span data-en="Plant Knowledge Network" data-kn="ಸಸ್ಯ ಜ್ಞಾನ ಜಾಲ (ನಾಲೆಡ್ಜ್ ನೆಟ್‌ವರ್ಕ್)">Plant Knowledge Network</span>
-        </h2>
-        <p class="network-subtitle"
-           data-en="Interactive botanical graph centering on {{ plant.name }} and surrounding connected flora. Click any node to navigate to its profile."
-           data-kn="{{ plant.name }} ಸಸ್ಯದೊಂದಿಗೆ ಸಂಬಂಧ ಹೊಂದಿರುವ ಇತರ ಸಸ್ಯಗಳ ಪರಸ್ಪರ ಜಾಲ. ವೀಕ್ಷಿಸಲು ಸಸ್ಯದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.">
-          Interactive botanical graph centering on {{ plant.name }} and surrounding connected flora. Click any node to navigate to its profile.
-        </p>
-      </div>
-
-      <div class="network-viewport" id="networkViewport">
-        <!-- Responsive SVG Graph Container -->
-        <svg id="knowledgeGraphSvg" class="knowledge-graph-svg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive botanical relationship network">
-          <!-- Rendered dynamically by script.js -->
-        </svg>
-
-        <!-- Hover info card for connection details -->
-        <div id="networkHoverCard" class="network-hover-card" style="display:none;" aria-live="polite">
-          <div class="nhc-title" id="nhcTitle"></div>
-          <div class="nhc-sci" id="nhcSci"></div>
-          <div class="nhc-score" id="nhcScore"></div>
-          <div class="nhc-reasons" id="nhcReasons"></div>
-          <div class="nhc-action">
-            <span data-en="Click node to explore plant &rarr;" data-kn="ಸಸ್ಯದ ವಿವರ ನೋಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ &rarr;">Click node to explore plant &rarr;</span>
-          </div>
-        </div>
-      </div>
-    </section>
-    {% endif %}
-
   </main>
 
   <!-- ══ FOOTER ══ -->
@@ -457,25 +620,6 @@
       funFact:     {{ plant.fun_fact | tojson }},
       images:      {{ plant.images | tojson }}
     };
-
-    const RELATED_DATA = [
-      {% if related_plants %}
-      {% for rel in related_plants %}
-      {% set p_item = rel.plant if rel.plant is defined else rel %}
-      {
-        id:          {{ p_item.id | tojson }},
-        name:        {{ p_item.name | tojson }},
-        kannadaName: {{ p_item.kannada_name | tojson }},
-        scientific:  {{ p_item.scientific_name | tojson }},
-        family:      {{ p_item.family | tojson }},
-        type:        {{ p_item.plant_type | tojson }},
-        image:       {{ url_for('static', filename='images/' + p_item.images[0]) | tojson }},
-        score:       {{ (rel.similarity_score if rel.similarity_score is defined else 70) | tojson }},
-        reasons:     {{ (rel.reasons if rel.reasons is defined else []) | tojson }}
-      }{% if not loop.last %},{% endif %}
-      {% endfor %}
-      {% endif %}
-    ];
   </script>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>

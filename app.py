@@ -53,6 +53,9 @@ def calculate_statistics(plants):
         if "ayurveda" in systems or "ayurvedic" in tags:
             ayurvedic += 1
 
+    total_claims = sum(len(p.get("claims", [])) for p in plants)
+    total_sources = sum(len(p.get("sources", [])) for p in plants)
+
     return {
         "total_plants": total_plants,
         "total_families": len(families),
@@ -62,7 +65,9 @@ def calculate_statistics(plants):
         "climbers": climbers,
         "flowers": flowers,
         "fruits": fruits,
-        "ayurvedic": ayurvedic
+        "ayurvedic": ayurvedic,
+        "total_claims": total_claims,
+        "total_sources": total_sources
     }
 
 def get_plant_relationships(current_plant, all_plants, limit=4):
@@ -213,6 +218,23 @@ def api_plants():
 def api_stats():
     plants = load_plants()
     return jsonify(calculate_statistics(plants))
+
+@app.route("/api/audit-trail")
+def api_audit_trail():
+    audit_path = os.path.join(os.path.dirname(__file__), "data_audit_trail.json")
+    if os.path.exists(audit_path):
+        with open(audit_path, "r", encoding="utf-8") as f:
+            return jsonify(json.load(f))
+    return jsonify([])
+
+@app.route("/api/sources")
+def api_sources():
+    plants = load_plants()
+    sources_dict = {}
+    for p in plants:
+        for s in p.get("sources", []):
+            sources_dict[s["id"]] = s
+    return jsonify(list(sources_dict.values()))
 
 if __name__ == "__main__":
     app.run(debug=True)
